@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product
+    Id="*"
+    Name="PPTX to TIFF"
+    Language="1028"
+    Version="0.1.0.0"
+    Manufacturer="pptx2tiff"
+    UpgradeCode="8B5F2A1C-3D4E-4F9A-B2C1-9E8D7F6A5B4C">
+
+    <Package
+      InstallerVersion="500"
+      Compressed="yes"
+      InstallScope="perMachine"
+      Description="PPTX 投影片轉 TIFF 工具"
+      Comments="需要 Microsoft PowerPoint"
+      Platform="x64" />
+
+    <MajorUpgrade
+      DowngradeErrorMessage="已安裝較新版本，無法降級安裝。"
+      AllowSameVersionUpgrades="yes" />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="MainFeature" Title="PPTX to TIFF" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentRef Id="ApplicationShortcut" />
+    </Feature>
+
+    <UIRef Id="WixUI_Minimal" />
+  </Product>
+
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="pptx2tiff" />
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="PPTX to TIFF" />
+      </Directory>
+      <Directory Id="DesktopFolder" Name="Desktop" />
+    </Directory>
+  </Fragment>
+
+  <Fragment>
+    <Component Id="ApplicationShortcut" Directory="ApplicationProgramsFolder" Guid="A1B2C3D4-E5F6-7890-ABCD-EF1234567890">
+      <Shortcut
+        Id="ApplicationStartMenuShortcut"
+        Name="PPTX to TIFF"
+        Description="PPTX 投影片轉 TIFF"
+        Target="[INSTALLFOLDER]pptx2tiff.exe"
+        WorkingDirectory="INSTALLFOLDER" />
+      <Shortcut
+        Id="ApplicationDesktopShortcut"
+        Directory="DesktopFolder"
+        Name="PPTX to TIFF"
+        Description="PPTX 投影片轉 TIFF"
+        Target="[INSTALLFOLDER]pptx2tiff.exe"
+        WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="CleanUpShortCut" Directory="ApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\pptx2tiff" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Fragment>
+
+</Wix>

@@ -1,5 +1,8 @@
-def main():
-    print("Hello from pptx2tiff!")
+from pptx2tiff.gui import run_app
+
+
+def main() -> None:
+    run_app()
 
 
 if __name__ == "__main__":

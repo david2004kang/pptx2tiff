@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="PPTX to TIFF"
+    Manufacturer="pptx2tiff"
+    Version="0.1.0.0"
+    UpgradeCode="8B5F2A1C-3D4E-4F9A-B2C1-9E8D7F6A5B4C"
+    Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="已安裝較新版本，無法降級安裝。" />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="pptx2tiff" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppProgramsFolder" Name="PPTX to TIFF" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="Main" Title="PPTX to TIFF">
+      <ComponentGroupRef Id="AppPayload" />
+      <ComponentRef Id="Shortcuts" />
+    </Feature>
+
+    <ComponentGroup Id="AppPayload" Directory="INSTALLFOLDER">
+      <Files Include="$(bindpath.AppSource)\**" />
+    </ComponentGroup>
+
+    <Component Id="Shortcuts" Directory="AppProgramsFolder" Guid="A1B2C3D4-E5F6-7890-ABCD-EF1234567890">
+      <Shortcut
+        Id="StartMenuShortcut"
+        Name="PPTX to TIFF"
+        Description="PPTX 投影片轉 TIFF"
+        Directory="AppProgramsFolder"
+        Target="[INSTALLFOLDER]pptx2tiff.exe"
+        WorkingDirectory="INSTALLFOLDER" />
+      <Shortcut
+        Id="DesktopShortcut"
+        Name="PPTX to TIFF"
+        Description="PPTX 投影片轉 TIFF"
+        Directory="DesktopFolder"
+        Target="[INSTALLFOLDER]pptx2tiff.exe"
+        WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="RemoveAppPrograms" Directory="AppProgramsFolder" On="uninstall" />
+      <RegistryValue
+        Root="HKCU"
+        Key="Software\pptx2tiff"
+        Name="installed"
+        Type="integer"
+        Value="1"
+        KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>
